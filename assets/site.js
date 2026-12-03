@@ -55,18 +55,18 @@ var FUSE_FR = document.documentElement.lang === 'fr';
     /* ── Parallaxe légère : une transformation par image, dans un rAF ── */
     if (!reduced) {
         var heroBg = document.querySelector('.hero__bg');
-        var storyImg = document.querySelector('.story__media img');
+        var storyImgs = document.querySelectorAll('.story__media img');   /* le carrousel de « Curious by nature » : chaque photo suit */
         var ticking = false;
         function frame() {
             ticking = false;
             var y = window.scrollY || window.pageYOffset;
             if (heroBg) heroBg.style.transform = 'translate3d(0,' + (y * 0.28) + 'px,0)';
-            if (storyImg) {
-                var r = storyImg.parentNode.getBoundingClientRect();
+            if (storyImgs.length) {
+                var r = storyImgs[0].parentNode.getBoundingClientRect();
                 var vh = window.innerHeight;
                 if (r.bottom > 0 && r.top < vh) {
                     var p = (r.top + r.height / 2 - vh / 2) / vh;   // -0.5 … 0.5
-                    storyImg.style.transform = 'scale(1.08) translate3d(0,' + (p * -24) + 'px,0)';
+                    Array.prototype.forEach.call(storyImgs, function (m) { m.style.transform = 'scale(1.08) translate3d(0,' + (p * -24) + 'px,0)'; });
                 }
             }
         }
@@ -75,6 +75,42 @@ var FUSE_FR = document.documentElement.lang === 'fr';
         }, { passive: true });
         frame();
     }
+
+    /* ── Les carrousels (03-12-2026) : data-carr = millisecondes entre deux vues ; data-label fait un onglet, sinon un point ── */
+    document.querySelectorAll('[data-carr]').forEach(function (c) {
+        var slides = Array.prototype.filter.call(c.children, function (s) { return s.classList.contains('carr__slide'); });
+        if (slides.length < 2) return;
+        var k = 0, t = null, ms = +c.getAttribute('data-carr') || 0;
+        var nav = document.createElement('div');
+        nav.className = 'carr__nav'; nav.setAttribute('role', 'group');
+        nav.setAttribute('aria-label', c.getAttribute('data-nav') || (FUSE_FR ? 'Choisir une photo' : 'Choose a photo'));
+        var go = function (i) {
+            k = (i + slides.length) % slides.length;
+            slides.forEach(function (s, j) {
+                var on = j === k;
+                s.classList.toggle('is-on', on);
+                s.setAttribute('aria-hidden', on ? 'false' : 'true');
+                if (s.tagName !== 'IMG') { if (on) s.removeAttribute('inert'); else s.setAttribute('inert', ''); }
+            });
+            btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+        };
+        var stop = function () { if (t) { clearInterval(t); t = null; } };
+        var start = function () { if (!reduced && ms && !t) t = setInterval(function () { go(k + 1); }, ms); };
+        var btns = slides.map(function (s, i) {
+            var b = document.createElement('button'), lab = s.getAttribute('data-label');
+            b.type = 'button'; b.className = lab ? 'carr__tab' : 'carr__dot';
+            if (lab) b.textContent = lab;
+            else b.setAttribute('aria-label', (FUSE_FR ? 'Photo ' : 'Photo ') + (i + 1) + ' / ' + slides.length);
+            b.addEventListener('click', function () { stop(); go(i); });
+            nav.appendChild(b);
+            return b;
+        });
+        c.appendChild(nav);
+        c.addEventListener('mouseenter', stop);
+        c.addEventListener('mouseleave', start);
+        c.addEventListener('focusin', stop);
+        go(0); start();
+    });
 
     /* ── La bande des partenaires : dupliquée une fois pour boucler ── */
     var track = document.querySelector('.marquee__track');

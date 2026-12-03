@@ -1447,3 +1447,28 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .values__visual { display: grid; place-items: center; min-height: 180px; margin: 28px 0 0; border: 2px dashed var(--lime); border-radius: 10px; background: #fff; }
 /* Connect : deux cartes depuis le retrait de « Join the team » */
 @media (min-width: 861px) { .ways:not(:has(> :nth-child(3))) { grid-template-columns: repeat(2, 1fr); } }
+
+/* ── Retours de Flore (03-12-2026) ──────────────────────────────────── */
+/* Les valeurs : la liste perdait 40 px à gauche (retrait par défaut d'un <ul>) ; une icône par valeur */
+.words { padding: 0; margin: 0; }
+.word__icon { display: block; width: 56px; height: 56px; margin: 0 0 12px; }
+/* Infographics : la phrase seule prend toute la largeur de la bande, en grand (la règle .dom-quote-wrap > p la ramenait à 18 px) */
+.dom-quote-wrap > p.dom-quote--seul { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.25; color: var(--ink); }
+/* Les carrousels : une vue à la fois, des points ou des onglets pour choisir */
+.carr { display: grid; }
+.carr > .carr__slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.carr > .carr__slide.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+.carr__nav { grid-row: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(22px, 3vw, 34px); }
+.carr__tab { font: 700 12px/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; padding: 11px 18px; border-radius: 999px; border: 2px solid var(--forest-40); background: #fff; color: var(--ink); cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+.carr__tab:hover { border-color: var(--forest); }
+.carr__tab[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+.carr__dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .65); box-shadow: 0 0 0 1px rgb(0 0 0 / .18); cursor: pointer; transition: transform .25s, background .25s; }
+.carr__dot[aria-pressed="true"] { background: #fff; transform: scale(1.35); }
+.story__media.carr { display: block; }
+.story__media.carr > img { position: absolute; inset: 0; }
+.story__media::after { z-index: 1; }
+.story__media .carr__nav { position: absolute; right: 18px; bottom: 20px; margin: 0; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .carr > .carr__slide { transition: none; } }
+/* Le projet à la une : la figure gardait la marge par défaut du navigateur (40 px à gauche et à droite), l'image ne partait pas du bord du contenu */
+.work__media { margin: 0; }
+.carr--work .carr__nav { justify-content: flex-start; }
