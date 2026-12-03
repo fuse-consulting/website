@@ -480,7 +480,7 @@ var FUSE_FR = document.documentElement.lang === 'fr';
     function procClose(except) {
         procBtns.forEach(function (b) {
             if (b === except) return;
-            b.setAttribute('aria-expanded', 'false');
+            b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('is-open');
             var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = true;
         });
     }
@@ -490,6 +490,7 @@ var FUSE_FR = document.documentElement.lang === 'fr';
             var p = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true';
             procClose(b);
             b.setAttribute('aria-expanded', open ? 'true' : 'false'); p.hidden = !open;
+            b.parentNode.classList.toggle('is-open', open);   /* passe devant les étapes voisines (brief v2) */
         });
     });
     if (procBtns.length) {
