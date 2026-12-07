@@ -555,6 +555,12 @@ var FUSE_FR = document.documentElement.lang === 'fr';
                 var ok = area === 'all' || (' ' + c.getAttribute('data-area') + ' ').indexOf(' ' + area + ' ') > -1;
                 c.hidden = !ok; if (ok) { shown++; c.classList.add('in'); }
             });
+            /* un intertitre (projets pluriannuels, autres études) se cache quand le filtre vide son groupe */
+            document.querySelectorAll('.cases-group').forEach(function (g) {
+                var n = g.nextElementSibling, any = false;
+                while (n && !n.classList.contains('cases-group')) { if (n.classList.contains('case') && !n.hidden) any = true; n = n.nextElementSibling; }
+                g.hidden = !any;
+            });
             if (caseStatus && !quiet) caseStatus.textContent = FUSE_FR ? shown + (shown > 1 ? ' études de cas' : ' étude de cas') : shown + (shown > 1 ? ' case studies' : ' case study');
         };
         caseChips.forEach(function (c) { c.addEventListener('click', function () { pickArea(c.getAttribute('data-area')); }); });
