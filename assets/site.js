@@ -198,11 +198,16 @@ var FUSE_FR = document.documentElement.lang === 'fr';
                     shown++;
                 }
             });
+            /* Le thème choisi s'allume sous chaque nom (Flore, 07-12-2026) : on voit pourquoi la personne est là */
+            document.querySelectorAll('.member__areas li').forEach(function (li) {
+                li.classList.toggle('is-on', li.getAttribute('data-area') === f);
+            });
             document.querySelectorAll('.crew-group').forEach(function (g) {
                 var any = members.some(function (m) { return !m.hidden && m.getAttribute('data-group') === g.getAttribute('data-group'); });
                 g.hidden = !any;
             });
-            if (status) status.textContent = f === 'all' ? '' : (FUSE_FR ? shown + ' personnes sur ' + members.length + '.' : 'Showing ' + shown + ' of ' + members.length + ' people.');
+            var nom = chip.firstChild ? chip.firstChild.textContent.trim() : '';
+            if (status) status.textContent = f === 'all' ? '' : (FUSE_FR ? nom + ' : ' + shown + ' personnes sur ' + members.length + '.' : nom + ': ' + shown + ' of ' + members.length + ' people.');
         });
     });
 
