@@ -1581,3 +1581,7 @@ figure.work-tile { margin: 0; }
 /* Un seul bouton vers les études de cas, à la place de l'aperçu */
 .cases-teaser--bouton .wrap { display: flex; justify-content: center; }
 .cases-teaser__plonge { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; font: 700 clamp(20px, 2vw, 26px)/1.25 var(--font-head); text-align: center; }
+/* Infographics, version courte (Amanda, 14-12-2026) : les vignettes des onglets remplissent leur cadre, comme les tuiles */
+.ladder--plein .ladder__thumb:not(.ladder__thumb--map) { padding: 0; }
+.ladder--plein .ladder__thumb:not(.ladder__thumb--map) img { object-fit: cover; object-position: top center; }
+.ladder--plein .ladder__stop:hover .ladder__thumb img { transform: scale(1.06); }
