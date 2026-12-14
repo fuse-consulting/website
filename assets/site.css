@@ -188,6 +188,8 @@ p { margin: 0 0 1em; }
 .hero h1 .line:nth-child(2) > span { animation-delay: .5s; }
 .hero h1 .line:nth-child(3) > span { animation-delay: .65s; }
 .hero__lead { font-size: clamp(18px, 2vw, 24px); max-width: 34ch; line-height: 1.4; opacity: 0; animation: rise .9s var(--ease-out) 1s forwards; text-wrap: pretty; }
+/* Accueil : la phrase de Kate (11-12-2026) est longue, la colonne s’élargit */
+.hero__lead--long { max-width: 50ch; font-size: clamp(17px, 1.6vw, 21px); }
 .hero__cue { position: absolute; right: var(--gutter); bottom: 26px; width: 30px; height: 48px; border: 2px solid rgb(255 255 255 / .6); border-radius: 16px; opacity: 0; animation: rise 1s 1.6s forwards; }
 .hero__cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 10px; margin-left: -2px; background: var(--lime); border-radius: 2px; animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(16px); opacity: 0; } }
@@ -856,13 +858,13 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 .prod__more dt { font: 700 11px/1 var(--font-head); letter-spacing: .16em; text-transform: uppercase; }
 .prod__more dd { margin: 4px 0 0; color: var(--ink-muted); }
 .prod .works { margin-top: auto; padding-top: 8px; grid-template-columns: repeat(auto-fill, minmax(110px, 150px)); gap: 10px; }
-.prod .work-tile--ph .work-tile__img { aspect-ratio: 4 / 3; }
+.prod .work-tile--ph .work-tile__img, .ladder__panel .work-tile--ph .work-tile__img { aspect-ratio: 4 / 3; }
 .prod .work-tile__cap { font-size: 13px; padding: 8px 10px 10px; }
 
 /* ── Infographics : l'échelle des formats (onglets) ── */
 /* Les cinq formats sont cinq produits : des cartes côte à côte, une vignette
    chacune, sans numéro ni ligne de progression (retour de Flore, 25-09-2026) */
-.ladder__scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin-bottom: clamp(24px, 3vw, 36px); }
+.ladder__scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin-bottom: clamp(24px, 3vw, 36px); }
 .ladder__stop { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0 0 14px; background: #fff; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; color: var(--ink); font: inherit; text-align: center; box-shadow: 0 1px 0 var(--line), 0 18px 30px -26px rgb(var(--brown-rgb) / .4); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s; }
 .ladder__thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-warm); margin-bottom: 8px; }
 .ladder__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: saturate(.75); transition: transform .9s var(--ease-out), filter .4s; }
@@ -1431,8 +1433,10 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .crew-group p { max-width: none; }
 /* What We Do : l'étiquette et le titre de la liste des services, sur une ligne */
 .section-head--wide { max-width: none; }
-.h-one-line { font-size: clamp(28px, 3.4vw, 48px); }
-@media (min-width: 900px) { .h-one-line { white-space: nowrap; } }
+/* What We Do, section 2 : le titre de Flore (11-12-2026) tient sur une ligne en grand écran, en deux lignes équilibrées en dessous */
+.section-head h2.h-one-line { font-size: clamp(24px, 2.2vw, 32px); text-wrap: balance; }
+html[lang="fr"] .section-head h2.h-one-line { font-size: clamp(22px, 1.9vw, 28px); }
+@media (min-width: 1200px) { .h-one-line { white-space: nowrap; } }
 /* Infographics : la phrase seule devient une bande pleine largeur */
 .dom-quote-wrap:has(.dom-quote--seul) { max-width: none; }
 .dom-quote--seul { max-width: none; font-size: clamp(26px, 3.3vw, 46px); padding-left: 36px; }
