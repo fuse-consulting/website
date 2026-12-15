@@ -1603,3 +1603,11 @@ figure.work-tile { margin: 0; }
 /* Exemples de plusieurs pages : le début de la page suivante paraît, puis s'estompe (brief de Flore, 14-12-2026) */
 .work-tile--pages .work-tile__img { background: transparent; }
 .work-tile--pages .work-tile__img img { -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 99%); mask-image: linear-gradient(to bottom, #000 74%, transparent 99%); }
+/* Quatre onglets (Knowledge Synthesis) : ils prennent toute la largeur, vignettes moins hautes ; un exemple à venir seul occupe la colonne ; un panneau sans exemple garde son texte sur toute la largeur (Flore, 15-12-2026) */
+@media (min-width: 701px) {
+    .ladder__scale:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ladder__scale:has(> :nth-child(4):last-child) .ladder__thumb { aspect-ratio: 2 / 1; }
+}
+.ladder__panel .works:has(> .work-tile--ph:only-child) { grid-template-columns: 1fr; }
+.ladder__panel .works > .work-tile--ph:only-child .work-tile__img { aspect-ratio: 16 / 7; }
+.ladder__panel:not(:has(.works)) { grid-template-columns: 1fr; }
