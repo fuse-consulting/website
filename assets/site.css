@@ -187,7 +187,10 @@ p { margin: 0 0 1em; }
 .hero h1 .line:nth-child(1) > span { animation-delay: .35s; }
 .hero h1 .line:nth-child(2) > span { animation-delay: .5s; }
 .hero h1 .line:nth-child(3) > span { animation-delay: .65s; }
+.hero h1 .line:nth-child(4) > span { animation-delay: .8s; }
 .hero__lead { font-size: clamp(18px, 2vw, 24px); max-width: 34ch; line-height: 1.4; opacity: 0; animation: rise .9s var(--ease-out) 1s forwards; text-wrap: pretty; }
+/* Accueil : la phrase de Kate (11-12-2026) est longue, la colonne s’élargit */
+.hero__lead--long { max-width: 50ch; font-size: clamp(17px, 1.6vw, 21px); }
 .hero__cue { position: absolute; right: var(--gutter); bottom: 26px; width: 30px; height: 48px; border: 2px solid rgb(255 255 255 / .6); border-radius: 16px; opacity: 0; animation: rise 1s 1.6s forwards; }
 .hero__cue::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 10px; margin-left: -2px; background: var(--lime); border-radius: 2px; animation: cue 1.8s ease-in-out infinite; }
 @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(16px); opacity: 0; } }
@@ -856,13 +859,13 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 .prod__more dt { font: 700 11px/1 var(--font-head); letter-spacing: .16em; text-transform: uppercase; }
 .prod__more dd { margin: 4px 0 0; color: var(--ink-muted); }
 .prod .works { margin-top: auto; padding-top: 8px; grid-template-columns: repeat(auto-fill, minmax(110px, 150px)); gap: 10px; }
-.prod .work-tile--ph .work-tile__img { aspect-ratio: 4 / 3; }
+.prod .work-tile--ph .work-tile__img, .ladder__panel .work-tile--ph .work-tile__img { aspect-ratio: 4 / 3; }
 .prod .work-tile__cap { font-size: 13px; padding: 8px 10px 10px; }
 
 /* ── Infographics : l'échelle des formats (onglets) ── */
 /* Les cinq formats sont cinq produits : des cartes côte à côte, une vignette
    chacune, sans numéro ni ligne de progression (retour de Flore, 25-09-2026) */
-.ladder__scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin-bottom: clamp(24px, 3vw, 36px); }
+.ladder__scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 16px); margin-bottom: clamp(24px, 3vw, 36px); }
 .ladder__stop { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 0 0 14px; background: #fff; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; color: var(--ink); font: inherit; text-align: center; box-shadow: 0 1px 0 var(--line), 0 18px 30px -26px rgb(var(--brown-rgb) / .4); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), border-color .3s; }
 .ladder__thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-warm); margin-bottom: 8px; }
 .ladder__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: saturate(.75); transition: transform .9s var(--ease-out), filter .4s; }
@@ -1089,14 +1092,19 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 .roundel__art { position: relative; display: block; flex: none; width: 190px; height: 190px; max-width: 100%; margin-bottom: 8px; }
 .roundel__icon { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease-out); filter: drop-shadow(0 16px 20px rgb(var(--brown-rgb) / .2)); }
 .roundel__peek { position: absolute; left: 22%; top: 12%; width: 56%; height: 72%; object-fit: cover; object-position: top center; border-radius: 4px; box-shadow: 0 14px 28px -10px rgb(var(--brown-rgb) / .4); opacity: 0; transform: rotate(0) scale(.7); transition: transform .7s var(--ease-out), opacity .4s; }
-.roundel a:hover .roundel__peek, .roundel a:focus-visible .roundel__peek { opacity: 1; transform: translate(46%, -14%) rotate(10deg) scale(1); }
-.roundel a:hover .roundel__icon, .roundel a:focus-visible .roundel__icon { transform: translateX(-10%) scale(1.06) rotate(-5deg); }
+/* Survol plus marqué (Kate, 11-12-2026) : l’aperçu passe devant et grandit franchement */
+.roundel { position: relative; }
+.roundel:hover, .roundel:focus-within { z-index: 3; }
+.roundel a:hover .roundel__peek, .roundel a:focus-visible .roundel__peek { opacity: 1; z-index: 2; transform: translate(58%, -22%) rotate(8deg) scale(1.5); box-shadow: 0 24px 40px -14px rgb(var(--brown-rgb) / .55); }
+.roundel a:hover .roundel__icon, .roundel a:focus-visible .roundel__icon { transform: translateX(-14%) scale(1.14) rotate(-5deg); }
 .roundel__count { font: 700 11px/1 var(--font-head); letter-spacing: .14em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: var(--lime-20); border: 1px solid var(--lime-40); color: var(--brown); }
 .roundel h3 { font-size: clamp(16px, 1.4vw, 19px); line-height: 1.15; position: relative; padding-bottom: 10px; }
 .roundel h3::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--lime); transform: scaleX(.4); transition: transform .5s var(--ease-out); }
 .roundel a:hover h3::after, .roundel a:focus-visible h3::after { transform: scaleX(1.6); }
 .roundel p { margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.45; flex: 1; }
 .roundel .link-more { font-size: 12px; }
+/* Titres des services : trois lignes au plus, la même hauteur pour les cinq cartes (décidé le 14-12-2026) */
+@media (min-width: 761px) { .roundel h3 { min-height: calc(3 * 1.15em + 10px); display: flex; align-items: flex-start; justify-content: center; max-width: 13em; margin-left: auto; margin-right: auto; } }
 .roundel a:hover .link-more .arrow { transform: translateX(5px); }
 @media (max-width: 760px) {
     .roundel { flex-basis: 100%; max-width: none; }
@@ -1146,6 +1154,8 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
    « Connaissances » ou « Cinq façons de mettre » ne tiennent pas, et la
    ligne se coupait net. Même animation, un cran plus petit. */
 html[lang="fr"] .hero h1 .line { white-space: normal; }
+/* Sur téléphone, une ligne de titre trop longue passe à la ligne au lieu d’être coupée (relevé du 14-12-2026) */
+@media (max-width: 720px) { .hero h1 .line { white-space: normal; } }
 html[lang="fr"] .hero h1 { font-size: clamp(32px, 5.4vw, 80px); }
 html[lang="fr"] .hero--domain h1 { font-size: clamp(30px, 4.6vw, 66px); }
 html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
@@ -1188,6 +1198,9 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .sm-preview { margin: 0; }
 .sm-preview__frame { border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--paper-warm); }
 .sm-preview iframe { display: block; width: 100%; height: clamp(360px, 52vh, 560px); border: 0; }
+.sm-preview__frame--img { display: block; }
+.sm-preview__frame--img img { display: block; width: 100%; height: auto; transition: transform .5s var(--ease, ease); }
+.sm-preview__frame--img:hover img, .sm-preview__frame--img:focus-visible img { transform: scale(1.03); }
 .sm-preview figcaption { margin-top: 10px; font-size: 15px; }
 .sm-preview figcaption { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 
@@ -1296,6 +1309,8 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .sto-intro__cols p { margin: 0; }
 @media (max-width: 760px) { .sto-intro__cols { grid-template-columns: 1fr; } }
 .sto-mission { margin: 0; overflow: hidden; }
+/* Le texte de l’image paraissait énorme sur grand écran (Allie, Flore, 11-12-2026) : l’image ne dépasse plus 1040 px */
+.sto-mission { max-width: min(1040px, calc(100% - 40px)); margin: clamp(8px, 2vw, 24px) auto clamp(24px, 4vw, 48px); border-radius: 10px; }
 .sto-mission img { display: block; width: 100%; height: auto; min-height: 200px; object-fit: cover; transform: scale(1.06); transition: transform 1.6s var(--ease-out); }
 .sto-mission.in img { transform: none; }
 
@@ -1380,8 +1395,12 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .sto-steps3 b { font: 800 15px/1.3 var(--font-head); text-transform: uppercase; letter-spacing: .05em; }
 .sto-steps3 p { margin: 6px 0 0; font-size: 16px; color: var(--ink-muted); }
 @media (max-width: 760px) { .sto-steps3 { grid-template-columns: 1fr; } .hot__card { width: 230px; } .hot--face .hot__card { width: 250px; grid-template-columns: 48px 1fr; } .hot--face .hot__card img { width: 48px; height: 48px; } .hot--face .hot__btn { width: 20px; height: 20px; } }
-.sto-team__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
-.sto-team__head h2 { max-width: 22ch; }
+.sto-team__head { display: flex; justify-content: center; text-align: center; }
+.sto-team__head h2 { max-width: none; margin: 0; font-size: clamp(24px, 2.9vw, 40px); text-wrap: balance; }
+@media (min-width: 980px) { .sto-team__head h2 { white-space: nowrap; } }
+html[lang="fr"] .sto-team__head h2 { font-size: clamp(20px, 2.1vw, 30px); }
+.sto-team__link { color: var(--forest-text); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--forest); transition: color .2s; }
+.sto-team__link:hover, .sto-team__link:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
 .sto-source { text-align: center; margin: 26px 0 0; font-size: 15px; }
 .sto-source a { color: var(--ink-muted); }
 @media (prefers-reduced-motion: reduce) {
@@ -1431,8 +1450,10 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .crew-group p { max-width: none; }
 /* What We Do : l'étiquette et le titre de la liste des services, sur une ligne */
 .section-head--wide { max-width: none; }
-.h-one-line { font-size: clamp(28px, 3.4vw, 48px); }
-@media (min-width: 900px) { .h-one-line { white-space: nowrap; } }
+/* What We Do, section 2 : le titre de Flore (11-12-2026) tient sur une ligne en grand écran, en deux lignes équilibrées en dessous */
+.section-head h2.h-one-line { font-size: clamp(24px, 2.2vw, 32px); text-wrap: balance; }
+html[lang="fr"] .section-head h2.h-one-line { font-size: clamp(22px, 1.9vw, 28px); }
+@media (min-width: 1200px) { .h-one-line { white-space: nowrap; } }
 /* Infographics : la phrase seule devient une bande pleine largeur */
 .dom-quote-wrap:has(.dom-quote--seul) { max-width: none; }
 .dom-quote--seul { max-width: none; font-size: clamp(26px, 3.3vw, 46px); padding-left: 36px; }
@@ -1560,3 +1581,33 @@ figure.work-tile { margin: 0; }
 .work__ph svg { width: 56px; height: 56px; fill: none; stroke: var(--ink-muted); stroke-width: 1.6; }
 /* Accueil : la légende de l'infographie passe sous l'image, pour ne rien en cacher (retour de Flore du 07-12-2026) */
 .work__media--legende figcaption { position: static; background: var(--ink); }
+
+/* Infographics, version courte en test (Flore, 14-12-2026) : les visuels remplissent le cadre, même coupés.
+   --cadre, posé sur une image, garde l'essentiel dans le cadre (par défaut le haut, où sont les titres). */
+.ladder--plein .works .work-tile:not(.work-tile--ph):not(.work-tile--video) .work-tile__img { padding: 0; }
+.ladder--plein .works .work-tile:not(.work-tile--ph):not(.work-tile--video) .work-tile__img img { object-fit: cover; object-position: var(--cadre, top center); border-radius: 0; }
+.ladder--plein .works .work-tile:hover .work-tile__img img { transform: scale(1.06); }
+/* Un seul bouton vers les études de cas, à la place de l'aperçu */
+.cases-teaser--bouton .wrap { display: flex; justify-content: center; }
+.cases-teaser__plonge { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; font: 700 clamp(20px, 2vw, 26px)/1.25 var(--font-head); text-align: center; }
+/* Infographics, version courte (Amanda, 14-12-2026) : les vignettes des onglets remplissent leur cadre, comme les tuiles */
+.ladder--plein .ladder__thumb:not(.ladder__thumb--map) { padding: 0; }
+.ladder--plein .ladder__thumb:not(.ladder__thumb--map) img { object-fit: cover; object-position: top center; }
+.ladder--plein .ladder__stop:hover .ladder__thumb img { transform: scale(1.06); }
+/* Une étiquette dont le texte est retiré garde son filet vert (Amanda, 14-12-2026) */
+.kicker:empty { display: block; height: 4px; padding-left: 40px; width: 0; }
+.kicker:empty::before { top: 0; margin-top: 0; }
+/* Knowledge Synthesis : la carte « Other » et l'ancre de l'ancienne carte BMP (14-12-2026) */
+.prod--autre { background: var(--lime-20, #eef5e6); box-shadow: none; justify-content: center; }
+.prod__ancre { position: absolute; top: -100px; }
+/* Exemples de plusieurs pages : le début de la page suivante paraît, puis s'estompe (brief de Flore, 14-12-2026) */
+.work-tile--pages .work-tile__img { background: transparent; }
+.work-tile--pages .work-tile__img img { -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 99%); mask-image: linear-gradient(to bottom, #000 74%, transparent 99%); }
+/* Quatre onglets (Knowledge Synthesis) : ils prennent toute la largeur, vignettes moins hautes ; un exemple à venir seul occupe la colonne ; un panneau sans exemple garde son texte sur toute la largeur (Flore, 15-12-2026) */
+@media (min-width: 701px) {
+    .ladder__scale:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ladder__scale:has(> :nth-child(4):last-child) .ladder__thumb { aspect-ratio: 2 / 1; }
+}
+.ladder__panel .works:has(> .work-tile--ph:only-child) { grid-template-columns: 1fr; }
+.ladder__panel .works > .work-tile--ph:only-child .work-tile__img { aspect-ratio: 16 / 7; }
+.ladder__panel:not(:has(.works)) { grid-template-columns: 1fr; }
