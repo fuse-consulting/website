@@ -4,6 +4,37 @@
    d'IntersectionObserver). */
 /* La langue de la page décide des quelques mots que ce script écrit. */
 var FUSE_FR = document.documentElement.lang === 'fr';
+/* ── L'ouverture de l'accueil : les photos dans un ordre fixe (réunion du 15-12-2026).
+   La première est dans le HTML, aucune image n'est remplacée au chargement ; sans JavaScript, elle reste seule. ── */
+(function () {
+    'use strict';
+    var bg = document.querySelector('.hero__bg[data-hero-carr]');
+    if (!bg) return;
+    var slides = Array.prototype.slice.call(bg.querySelectorAll('.hero__slide'));
+    if (slides.length < 2) return;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ms = +bg.getAttribute('data-hero-carr') || 7000, k = 0, t = null;
+    var nav = document.createElement('div');
+    nav.className = 'hero__dots'; nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', FUSE_FR ? 'Photos de l’ouverture' : 'Banner photos');
+    var go = function (i) {
+        k = (i + slides.length) % slides.length;
+        slides.forEach(function (s, j) { s.classList.toggle('is-on', j === k); s.setAttribute('aria-hidden', j === k ? 'false' : 'true'); });
+        dots.forEach(function (d, j) { d.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+    };
+    var dots = slides.map(function (s, i) {
+        var d = document.createElement('button');
+        d.type = 'button'; d.className = 'carr__dot';
+        d.setAttribute('aria-label', 'Photo ' + (i + 1) + ' / ' + slides.length);
+        d.addEventListener('click', function () { if (t) { clearInterval(t); t = null; } go(i); });
+        nav.appendChild(d);
+        return d;
+    });
+    bg.parentNode.appendChild(nav);
+    go(0);
+    if (!reduced) t = setInterval(function () { go(k + 1); }, ms);
+})();
+
 (function () {
     'use strict';
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,18 +73,18 @@ var FUSE_FR = document.documentElement.lang === 'fr';
     /* ── Parallaxe légère : une transformation par image, dans un rAF ── */
     if (!reduced) {
         var heroBg = document.querySelector('.hero__bg');
-        var storyImg = document.querySelector('.story__media img');
+        var storyImgs = document.querySelectorAll('.story__media img');   /* le carrousel de « Curious by nature » : chaque photo suit */
         var ticking = false;
         function frame() {
             ticking = false;
             var y = window.scrollY || window.pageYOffset;
             if (heroBg) heroBg.style.transform = 'translate3d(0,' + (y * 0.28) + 'px,0)';
-            if (storyImg) {
-                var r = storyImg.parentNode.getBoundingClientRect();
+            if (storyImgs.length) {
+                var r = storyImgs[0].parentNode.getBoundingClientRect();
                 var vh = window.innerHeight;
                 if (r.bottom > 0 && r.top < vh) {
                     var p = (r.top + r.height / 2 - vh / 2) / vh;   // -0.5 … 0.5
-                    storyImg.style.transform = 'scale(1.08) translate3d(0,' + (p * -24) + 'px,0)';
+                    Array.prototype.forEach.call(storyImgs, function (m) { m.style.transform = 'scale(1.08) translate3d(0,' + (p * -24) + 'px,0)'; });
                 }
             }
         }
@@ -62,6 +93,42 @@ var FUSE_FR = document.documentElement.lang === 'fr';
         }, { passive: true });
         frame();
     }
+
+    /* ── Les carrousels (03-12-2026) : data-carr = millisecondes entre deux vues ; data-label fait un onglet, sinon un point ── */
+    document.querySelectorAll('[data-carr]').forEach(function (c) {
+        var slides = Array.prototype.filter.call(c.children, function (s) { return s.classList.contains('carr__slide'); });
+        if (slides.length < 2) return;
+        var k = 0, t = null, ms = +c.getAttribute('data-carr') || 0;
+        var nav = document.createElement('div');
+        nav.className = 'carr__nav'; nav.setAttribute('role', 'group');
+        nav.setAttribute('aria-label', c.getAttribute('data-nav') || (FUSE_FR ? 'Choisir une photo' : 'Choose a photo'));
+        var go = function (i) {
+            k = (i + slides.length) % slides.length;
+            slides.forEach(function (s, j) {
+                var on = j === k;
+                s.classList.toggle('is-on', on);
+                s.setAttribute('aria-hidden', on ? 'false' : 'true');
+                if (s.tagName !== 'IMG') { if (on) s.removeAttribute('inert'); else s.setAttribute('inert', ''); }
+            });
+            btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+        };
+        var stop = function () { if (t) { clearInterval(t); t = null; } };
+        var start = function () { if (!reduced && ms && !t) t = setInterval(function () { go(k + 1); }, ms); };
+        var btns = slides.map(function (s, i) {
+            var b = document.createElement('button'), lab = s.getAttribute('data-label');
+            b.type = 'button'; b.className = lab ? 'carr__tab' : 'carr__dot';
+            if (lab) b.textContent = lab;
+            else b.setAttribute('aria-label', (FUSE_FR ? 'Photo ' : 'Photo ') + (i + 1) + ' / ' + slides.length);
+            b.addEventListener('click', function () { stop(); go(i); });
+            nav.appendChild(b);
+            return b;
+        });
+        c.appendChild(nav);
+        c.addEventListener('mouseenter', stop);
+        c.addEventListener('mouseleave', start);
+        c.addEventListener('focusin', stop);
+        go(0); start();
+    });
 
     /* ── La bande des partenaires : dupliquée une fois pour boucler ── */
     var track = document.querySelector('.marquee__track');
@@ -85,7 +152,22 @@ var FUSE_FR = document.documentElement.lang === 'fr';
 
     /* ── La mosaïque de l'ouverture : les portraits de la grille, trois rangées ── */
     var mosaic = document.querySelector('.mosaic');
-    if (mosaic && members.length) {
+    if (mosaic && members.length && mosaic.classList.contains('mosaic--once')) {
+        /* chaque personne dans une seule rangée, en grand (Flore, 12-11-2026), et les deux rangées défilent
+           comme avant (réunion du 15-12-2026) : chaque rangée est écrite deux fois pour boucler */
+        var half = Math.ceil(members.length / 2);
+        [members.slice(0, half), members.slice(half)].forEach(function (part) {
+            var row = document.createElement('div');
+            row.className = 'mosaic__row';
+            part.concat(part).forEach(function (m, k) {
+                var im = document.createElement('img');
+                im.src = m.querySelector('.member__media img').getAttribute('src'); im.alt = ''; im.decoding = 'async';
+                im.style.setProperty('--i', k % part.length);
+                row.appendChild(im);
+            });
+            mosaic.appendChild(row);
+        });
+    } else if (mosaic && members.length) {
         var srcs = members.map(function (m) { return m.querySelector('.member__media img').getAttribute('src'); });
         for (var r = 0; r < 3; r++) {
             var row = document.createElement('div');
@@ -141,11 +223,16 @@ var FUSE_FR = document.documentElement.lang === 'fr';
                     shown++;
                 }
             });
+            /* Le thème choisi s'allume sous chaque nom (Flore, 07-12-2026) : on voit pourquoi la personne est là */
+            document.querySelectorAll('.member__areas li').forEach(function (li) {
+                li.classList.toggle('is-on', li.getAttribute('data-area') === f);
+            });
             document.querySelectorAll('.crew-group').forEach(function (g) {
                 var any = members.some(function (m) { return !m.hidden && m.getAttribute('data-group') === g.getAttribute('data-group'); });
                 g.hidden = !any;
             });
-            if (status) status.textContent = f === 'all' ? '' : (FUSE_FR ? shown + ' personnes sur ' + members.length + '.' : 'Showing ' + shown + ' of ' + members.length + ' people.');
+            var nom = chip.firstChild ? chip.firstChild.textContent.trim() : '';
+            if (status) status.textContent = f === 'all' ? '' : (FUSE_FR ? nom + ' : ' + shown + ' personnes sur ' + members.length + '.' : nom + ': ' + shown + ' of ' + members.length + ' people.');
         });
     });
 
@@ -459,7 +546,7 @@ var FUSE_FR = document.documentElement.lang === 'fr';
     function procClose(except) {
         procBtns.forEach(function (b) {
             if (b === except) return;
-            b.setAttribute('aria-expanded', 'false');
+            b.setAttribute('aria-expanded', 'false'); b.parentNode.classList.remove('is-open');
             var p = document.getElementById(b.getAttribute('aria-controls')); if (p) p.hidden = true;
         });
     }
@@ -469,6 +556,7 @@ var FUSE_FR = document.documentElement.lang === 'fr';
             var p = document.getElementById(b.getAttribute('aria-controls')), open = b.getAttribute('aria-expanded') !== 'true';
             procClose(b);
             b.setAttribute('aria-expanded', open ? 'true' : 'false'); p.hidden = !open;
+            b.parentNode.classList.toggle('is-open', open);   /* passe devant les étapes voisines (brief v2) */
         });
     });
     if (procBtns.length) {
@@ -491,6 +579,12 @@ var FUSE_FR = document.documentElement.lang === 'fr';
             cases.forEach(function (c) {
                 var ok = area === 'all' || (' ' + c.getAttribute('data-area') + ' ').indexOf(' ' + area + ' ') > -1;
                 c.hidden = !ok; if (ok) { shown++; c.classList.add('in'); }
+            });
+            /* un intertitre (projets pluriannuels, autres études) se cache quand le filtre vide son groupe */
+            document.querySelectorAll('.cases-group').forEach(function (g) {
+                var n = g.nextElementSibling, any = false;
+                while (n && !n.classList.contains('cases-group')) { if (n.classList.contains('case') && !n.hidden) any = true; n = n.nextElementSibling; }
+                g.hidden = !any;
             });
             if (caseStatus && !quiet) caseStatus.textContent = FUSE_FR ? shown + (shown > 1 ? ' études de cas' : ' étude de cas') : shown + (shown > 1 ? ' case studies' : ' case study');
         };
@@ -633,4 +727,28 @@ var FUSE_FR = document.documentElement.lang === 'fr';
         var val = decodeURIComponent(about.replace(/\+/g, ' '));
         document.querySelectorAll('input[name="service"]').forEach(function (i) { if (i.value === val) i.checked = true; });
     }
+
+    /* Connect : les questions d'un service ne s'affichent que pour lui (sans JS, tout reste visible) */
+    var extras = Array.prototype.slice.call(document.querySelectorAll('.form-extra[data-service]'));
+    if (extras.length) {
+        var syncExtras = function () {
+            var on = document.querySelector('input[name="service"]:checked');
+            extras.forEach(function (x) { x.hidden = !on || on.value !== x.getAttribute('data-service'); });
+        };
+        document.querySelectorAll('input[name="service"]').forEach(function (i) { i.addEventListener('change', syncExtras); });
+        var formEl = document.querySelector('.contact-form');
+        if (formEl) formEl.addEventListener('reset', function () { setTimeout(syncExtras, 0); });
+        syncExtras();
+    }
+})();
+
+/* Le menu déroulant de What We Do : un clic ailleurs ou Échap le referme (Flore, 21-12-2026) ; sans JavaScript, <details> s'ouvre et se ferme seul */
+(function () {
+    'use strict';
+    var d = document.querySelector('.nav-drop');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); }
+    });
 })();

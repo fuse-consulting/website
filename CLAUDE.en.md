@@ -47,9 +47,8 @@ education-science-outreach.html
                            the services, examples. An example without a
                            file is a placeholder (work-tile--ph)
 literature-review.html, guidebook.html, best-management-practice.html
-                           one example page per Knowledge Synthesis
-                           deliverable: structure, extracts (mock-ups),
-                           final product
+                           redirects to knowledge-synthesis.html: the
+                           example pages were removed (meeting of 15-12-2026)
 case-studies.html          case studies, filtered by service area
                            (?area=synthesis). Each service-area page
                            shows three before the final call to action

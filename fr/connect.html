@@ -6,7 +6,7 @@
 <title>Nous joindre — Fuse Consulting</title>
 <meta name="description" content="Joignez Fuse Consulting&nbsp;: écrivez à Hello@fuseconsulting.ca, parlez-nous de votre projet ou visitez nos bureaux d’Edmonton et de Salmon Arm.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="../assets/site.css?v=20260928a">
+<link rel="stylesheet" href="../assets/site.css?v=20261221a">
 <link rel="alternate" hreflang="en" href="../connect.html">
 <link rel="alternate" hreflang="fr" href="connect.html">
 <link rel="icon" href="../assets/img/fuse-logo.png">
@@ -25,7 +25,8 @@
             <a href="index.html">Accueil</a>
             <a href="our-story.html">Notre histoire</a>
             <a href="our-team.html">Notre équipe</a>
-            <a href="what-we-do.html">Nos services</a>
+            <details class="nav-drop"><summary>Nos services<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></summary><ul class="nav-drop__menu"><li><a href="what-we-do.html">Nos services</a></li><li><a href="infographics-communication-tools.html">Infographies et outils de communication</a></li><li><a href="workshops-facilitation.html">Ateliers et animation</a></li><li><a href="strategic-advising.html">Conseil stratégique</a></li><li><a href="knowledge-synthesis.html">Synthèse des connaissances</a></li><li><a href="education-science-outreach.html">Éducation et vulgarisation scientifique</a></li></ul></details>
+            <a href="case-studies.html">Études de cas</a>
             <a href="blog.html">Blogue</a>
             <a class="btn" href="connect.html" aria-current="page">Nous joindre</a>
         </nav>
@@ -41,7 +42,6 @@
         <img src="../assets/img/hero-connect.jpg" alt="" width="2000" height="1333" fetchpriority="high">
     </div>
     <div class="wrap">
-        <p class="hero__kicker">Nous joindre</p>
         <h1 id="hero-title">
             <span class="line"><span>Parlons de</span></span>
             <span class="line"><span>votre projet</span></span>
@@ -66,12 +66,6 @@
             <p>Remplissez quatre champs&nbsp;: votre message parvient à l’équipe.</p>
             <div class="way__row"><a class="link-more" href="#project">Utiliser le formulaire <span class="arrow">↓</span></a></div>
         </article>
-        <article class="way reveal" style="--i:2">
-            <span class="way__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.3"/></svg></span>
-            <h2>Rejoindre l’équipe</h2>
-            <p>Deux postes sont ouverts, à Edmonton, à Salmon Arm ou en télétravail.</p>
-            <div class="way__row"><a class="link-more" href="our-team.html#careers">Voir les postes ouverts <span class="arrow">→</span></a></div>
-        </article>
     </div>
 </div>
 
@@ -80,13 +74,23 @@
     <div class="wrap contact">
         <div>
             <div class="section-head reveal">
-                <span class="kicker">Lancer un projet</span>
+                
                 <h2 id="form-title">Dites-nous sur quoi vous travaillez</h2>
             </div>
             <form class="contact-form reveal" id="form" action="mailto:Hello@fuseconsulting.ca" method="post">
                 <fieldset>
-                    <legend>En quoi pouvons-nous vous aider&nbsp;?</legend>
-                    <div class="pills"><label class="pill"><input type="radio" name="service" value="Infographics &amp; Science Illustration" required><span>Infographies et illustration scientifique</span></label><label class="pill"><input type="radio" name="service" value="Knowledge Synthesis"><span>Synthèse des connaissances</span></label><label class="pill"><input type="radio" name="service" value="Strategic Advising"><span>Conseil stratégique</span></label><label class="pill"><input type="radio" name="service" value="Workshops &amp; Facilitation"><span>Ateliers et animation</span></label><label class="pill"><input type="radio" name="service" value="Education &amp; Science Outreach"><span>Éducation et vulgarisation scientifique</span></label><label class="pill"><input type="radio" name="service" value="Something else"><span>Autre chose</span></label></div>
+                    <legend>Quel service vous intéresse&nbsp;?</legend>
+                    <div class="pills"><label class="pill"><input type="radio" name="service" value="Infographics &amp; Communication Tools" required><span>Infographies et outils de communication</span></label><label class="pill"><input type="radio" name="service" value="Knowledge Synthesis"><span>Synthèse des connaissances</span></label><label class="pill"><input type="radio" name="service" value="Strategic Advising"><span>Conseil stratégique</span></label><label class="pill"><input type="radio" name="service" value="Workshops &amp; Facilitation"><span>Ateliers et animation</span></label><label class="pill"><input type="radio" name="service" value="Education &amp; Science Outreach"><span>Éducation et vulgarisation scientifique</span></label><label class="pill"><input type="radio" name="service" value="Something else"><span>Autre chose</span></label></div>
+                </fieldset>
+                <!-- Les questions propres à un service : montrées quand ce service est coché (site.js) -->
+                <fieldset class="form-extra" data-service="Workshops &amp; Facilitation">
+                    <legend>Votre séance <small>facultatif</small></legend>
+                    <label class="field"><span>Combien de participants&nbsp;?</span><input type="number" name="participants" min="1" inputmode="numeric"></label>
+                    <div class="field"><span>En personne ou en ligne&nbsp;?</span>
+                        <div class="pills"><label class="pill"><input type="radio" name="setting" value="In person"><span>En personne</span></label><label class="pill"><input type="radio" name="setting" value="Online"><span>En ligne</span></label><label class="pill"><input type="radio" name="setting" value="Not sure yet"><span>Pas encore décidé</span></label></div>
+                    </div>
+                    <label class="field"><span>Que doit permettre la séance&nbsp;?</span><textarea name="objective" rows="3" maxlength="600"></textarea></label>
+                    <label class="field"><span>Date visée</span><input type="date" name="target_date"></label>
                 </fieldset>
                 <label class="field"><span>Nom</span><input type="text" name="name" autocomplete="name" required></label>
                 <label class="field"><span>Courriel</span><input type="email" name="email" autocomplete="email" required></label>
@@ -124,7 +128,7 @@
 <section class="section section--tint" aria-labelledby="offices-title">
     <div class="wrap">
         <div class="section-head reveal">
-            <span class="kicker">Où nous sommes</span>
+            
             <h2 id="offices-title">Deux bureaux, une équipe dans tout le Canada</h2>
             <p>Un siège social à Edmonton et un bureau à Salmon Arm. L’équipe vit et travaille dans quatre provinces, de la Colombie-Britannique au Québec.</p>
         </div>
@@ -189,7 +193,7 @@
 <section class="section" aria-labelledby="social-title">
     <div class="wrap">
         <div class="section-head reveal">
-            <span class="kicker">Suivre</span>
+            
             <h2 id="social-title">Découvrez ce que fait notre équipe</h2>
         </div>
         <div class="socials">
@@ -216,7 +220,7 @@
         <div>
             <h4>Nos services</h4>
             <ul>
-                <li><a href="infographics-science-illustration.html">Infographies et illustration scientifique</a></li>
+                <li><a href="infographics-communication-tools.html">Infographies et outils de communication</a></li>
                 <li><a href="knowledge-synthesis.html">Synthèse des connaissances</a></li>
                 <li><a href="strategic-advising.html">Conseil stratégique</a></li>
                 <li><a href="workshops-facilitation.html">Ateliers et animation</a></li>
@@ -248,6 +252,6 @@
     </div>
 </footer>
 
-<script src="../assets/site.js?v=20260928a"></script>
+<script src="../assets/site.js?v=20261221a"></script>
 </body>
 </html>
