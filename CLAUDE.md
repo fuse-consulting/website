@@ -43,9 +43,8 @@ education-science-outreach.html
                            les services, des exemples. Un exemple sans
                            fichier est un espace réservé (work-tile--ph)
 literature-review.html, guidebook.html, best-management-practice.html
-                           une page d'exemple par livrable de Knowledge
-                           Synthesis : structure, extraits (maquettes),
-                           produit final
+                           renvois vers knowledge-synthesis.html : les pages
+                           d'exemple sont supprimées (réunion du 15-12-2026)
 case-studies.html          les études de cas, filtrées par domaine
                            (?area=synthesis). Chaque page de domaine en
                            montre trois avant l'appel final

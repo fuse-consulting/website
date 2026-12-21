@@ -6,7 +6,7 @@
 <title>Connect with us — Fuse Consulting</title>
 <meta name="description" content="Connect with Fuse Consulting: write to Hello@fuseconsulting.ca, tell us about your project, or visit our offices in Edmonton and Salmon Arm.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="assets/site.css?v=20260928a">
+<link rel="stylesheet" href="assets/site.css?v=20261221a">
 <link rel="alternate" hreflang="en" href="connect.html">
 <link rel="alternate" hreflang="fr" href="fr/connect.html">
 <link rel="icon" href="assets/img/fuse-logo.png">
@@ -25,7 +25,8 @@
             <a href="index.html">Home</a>
             <a href="our-story.html">Our Story</a>
             <a href="our-team.html">Our Team</a>
-            <a href="what-we-do.html">What We Do</a>
+            <details class="nav-drop"><summary>What We Do<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></summary><ul class="nav-drop__menu"><li><a href="what-we-do.html">What We Do</a></li><li><a href="infographics-communication-tools.html">Infographics &amp; Communication Tools</a></li><li><a href="workshops-facilitation.html">Workshops &amp; Facilitation</a></li><li><a href="strategic-advising.html">Strategic Advising</a></li><li><a href="knowledge-synthesis.html">Knowledge Synthesis</a></li><li><a href="education-science-outreach.html">Education &amp; Science Outreach</a></li></ul></details>
+            <a href="case-studies.html">Case Studies</a>
             <a href="blog.html">Blog</a>
             <a class="btn" href="connect.html" aria-current="page">Connect with us</a>
         </nav>
@@ -41,7 +42,6 @@
         <img src="assets/img/hero-connect.jpg" alt="" width="2000" height="1333" fetchpriority="high">
     </div>
     <div class="wrap">
-        <p class="hero__kicker">Connect with us</p>
         <h1 id="hero-title">
             <span class="line"><span>Let’s talk about</span></span>
             <span class="line"><span>your project</span></span>
@@ -66,12 +66,6 @@
             <p>Four fields to describe your project.</p>
             <div class="way__row"><a class="link-more" href="#project">Use the form <span class="arrow">↓</span></a></div>
         </article>
-        <article class="way reveal" style="--i:2">
-            <span class="way__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.3"/></svg></span>
-            <h2>Join the team</h2>
-            <p>Two positions are open, in Edmonton, Salmon Arm or remote.</p>
-            <div class="way__row"><a class="link-more" href="our-team.html#careers">See open positions <span class="arrow">→</span></a></div>
-        </article>
     </div>
 </div>
 
@@ -80,13 +74,23 @@
     <div class="wrap contact">
         <div>
             <div class="section-head reveal">
-                <span class="kicker">Start a project</span>
+                
                 <h2 id="form-title">Tell us what you are working on</h2>
             </div>
             <form class="contact-form reveal" id="form" action="mailto:Hello@fuseconsulting.ca" method="post">
                 <fieldset>
-                    <legend>What can we help with?</legend>
-                    <div class="pills"><label class="pill"><input type="radio" name="service" value="Infographics &amp; Science Illustration" required><span>Infographics &amp; Science Illustration</span></label><label class="pill"><input type="radio" name="service" value="Knowledge Synthesis"><span>Knowledge Synthesis</span></label><label class="pill"><input type="radio" name="service" value="Strategic Advising"><span>Strategic Advising</span></label><label class="pill"><input type="radio" name="service" value="Workshops &amp; Facilitation"><span>Workshops &amp; Facilitation</span></label><label class="pill"><input type="radio" name="service" value="Education &amp; Science Outreach"><span>Education &amp; Science Outreach</span></label><label class="pill"><input type="radio" name="service" value="Something else"><span>Something else</span></label></div>
+                    <legend>Which service are you interested in?</legend>
+                    <div class="pills"><label class="pill"><input type="radio" name="service" value="Infographics &amp; Communication Tools" required><span>Infographics &amp; Communication Tools</span></label><label class="pill"><input type="radio" name="service" value="Knowledge Synthesis"><span>Knowledge Synthesis</span></label><label class="pill"><input type="radio" name="service" value="Strategic Advising"><span>Strategic Advising</span></label><label class="pill"><input type="radio" name="service" value="Workshops &amp; Facilitation"><span>Workshops &amp; Facilitation</span></label><label class="pill"><input type="radio" name="service" value="Education &amp; Science Outreach"><span>Education &amp; Science Outreach</span></label><label class="pill"><input type="radio" name="service" value="Something else"><span>Something else</span></label></div>
+                </fieldset>
+                <!-- Les questions propres à un service : montrées quand ce service est coché (site.js) -->
+                <fieldset class="form-extra" data-service="Workshops &amp; Facilitation">
+                    <legend>About your session <small>optional</small></legend>
+                    <label class="field"><span>How many participants?</span><input type="number" name="participants" min="1" inputmode="numeric"></label>
+                    <div class="field"><span>In person or online?</span>
+                        <div class="pills"><label class="pill"><input type="radio" name="setting" value="In person"><span>In person</span></label><label class="pill"><input type="radio" name="setting" value="Online"><span>Online</span></label><label class="pill"><input type="radio" name="setting" value="Not sure yet"><span>Not sure yet</span></label></div>
+                    </div>
+                    <label class="field"><span>What should the session achieve?</span><textarea name="objective" rows="3" maxlength="600"></textarea></label>
+                    <label class="field"><span>Target date</span><input type="date" name="target_date"></label>
                 </fieldset>
                 <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
                 <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
@@ -124,7 +128,7 @@
 <section class="section section--tint" aria-labelledby="offices-title">
     <div class="wrap">
         <div class="section-head reveal">
-            <span class="kicker">Where we are</span>
+            
             <h2 id="offices-title">Two offices, one team across Canada</h2>
             <p>A head office in Edmonton and an office in Salmon Arm. The team lives and works in four provinces, from British Columbia to Quebec.</p>
         </div>
@@ -189,7 +193,7 @@
 <section class="section" aria-labelledby="social-title">
     <div class="wrap">
         <div class="section-head reveal">
-            <span class="kicker">Follow</span>
+            
             <h2 id="social-title">Find out what our team is up to</h2>
         </div>
         <div class="socials">
@@ -216,12 +220,12 @@
         <div>
             <h4>What we do</h4>
             <ul>
-                <li><a href="infographics-science-illustration.html">Infographics &amp; Science Illustration</a></li>
+                <li><a href="infographics-communication-tools.html">Infographics &amp; Communication Tools</a></li>
                 <li><a href="knowledge-synthesis.html">Knowledge Synthesis</a></li>
                 <li><a href="strategic-advising.html">Strategic Advising</a></li>
                 <li><a href="workshops-facilitation.html">Workshops &amp; Facilitation</a></li>
                 <li><a href="education-science-outreach.html">Education &amp; Science Outreach</a></li>
-                <li><a href="case-studies.html">Case studies</a></li>
+                <li><a href="case-studies.html">Case Studies</a></li>
             </ul>
         </div>
         <div>
@@ -248,6 +252,6 @@
     </div>
 </footer>
 
-<script src="assets/site.js?v=20260928a"></script>
+<script src="assets/site.js?v=20261221a"></script>
 </body>
 </html>
