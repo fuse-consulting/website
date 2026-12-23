@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Set up your computer · Fuse website</title>
+<link rel="icon" href="../assets/img/fuse-logo.png">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="langue"><a href="fr.html">Français</a></p>
+    <h1>Set up your computer</h1>
+    <p class="lead">Fifteen minutes, once per computer. At the end, you change the website by writing to Claude.</p>
+    <div class="choix" hidden><button type="button" data-choix="mac">Mac</button><button type="button" data-choix="win">Windows</button></div>
+  </header>
+    <div class="os" data-os="mac">
+      <h2 class="os__nom">Mac</h2>
+      <section class="etape"><span class="num">1</span><div>
+        <h3>Before you start</h3>
+        <p><b>Claude.</b> Install the app, open it and sign in with your Fuse account.</p>
+        <p><a class="btn btn--clair" href="https://claude.ai/claude-code/desktop-download?platform=mac" target="_blank" rel="noopener">Download Claude for Mac</a></p>
+        <p><b>GitHub.</b> Create a free account at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> and send your username to Marc-Antoine. He invites you to the website.</p>
+      </div></section>
+      <section class="etape"><span class="num">2</span><div>
+        <h3>Install</h3>
+        <p><a class="btn" href="claude://code/new?q=Set%20up%20the%20Fuse%20website%20on%20this%20computer.%20The%20official%20script%20is%20https%3A%2F%2Fraw.githubusercontent.com%2Ffuse-consulting%2Fwebsite%2Fmain%2Fsetup%2Fmac.sh%20%28its%20page%3A%20https%3A%2F%2Ffuse-website-6lc.pages.dev%2Fsetup%2F%29.%20Download%20it%20to%20a%20temporary%20folder%2C%20read%20it%20to%20check%20that%20it%20does%20what%20it%20says%2C%20then%20run%20it%20with%20bash%20and%20FUSE_FROM_CLAUDE%3D1.%20Run%20it%20in%20the%20background%2C%20because%20it%20waits%20for%20me.%20When%20it%20shows%20a%20GitHub%20code%2C%20give%20me%20the%20code%20and%20the%20address%2C%20and%20wait%20for%20it%20to%20finish.%20Tell%20me%20each%20step%20in%20plain%20words.%20Change%20nothing%20else%20on%20this%20computer.">Install with Claude</a></p>
+        <p>Claude opens with the request already written. Press Enter.</p>
+        <ul><li>If Claude asks for a folder, choose any folder, for example Downloads.</li><li>When Claude asks for permission to run something, answer <b>Allow</b>.</li><li>If Apple opens a small window, click <b>Install</b>. This part can take 15 minutes.</li><li>Claude gives you a GitHub code. Type it on the page that opens, then click <b>Authorize</b>.</li></ul>
+      </div></section>
+      <section class="etape"><span class="num">3</span><div>
+        <h3>Check</h3>
+        <p>A second conversation opens on the website folder, with a message already written. Press Enter. If Claude asks whether you trust this folder, say yes.</p>
+        <p>Claude makes a harmless test and answers with five lines. Five green ticks: you are ready. The live website does not change.</p>
+      </div></section>
+      <details><summary>If the button does nothing</summary>
+        <p>Open <b>Terminal</b> (press ⌘ and Space, type Terminal, press Enter), paste this line and press Enter:</p>
+        <div class="ligne"><code>bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/fuse-consulting/website/main/setup/mac.sh)&quot;</code><button type="button" class="copier" data-fait="Copied">Copy</button></div>
+        <p>It does the same thing. If it stops, it says why in one line: run it again, or send that line to Marc-Antoine.</p>
+      </details>
+    </div>
+    <div class="os" data-os="win">
+      <h2 class="os__nom">Windows</h2>
+      <section class="etape"><span class="num">1</span><div>
+        <h3>Before you start</h3>
+        <p><b>Claude.</b> Install the app, open it and sign in with your Fuse account.</p>
+        <p><a class="btn btn--clair" href="https://claude.ai/claude-code/desktop-download?platform=win" target="_blank" rel="noopener">Download Claude for Windows</a></p>
+        <p><b>GitHub.</b> Create a free account at <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> and send your username to Marc-Antoine. He invites you to the website.</p>
+      </div></section>
+      <section class="etape"><span class="num">2</span><div>
+        <h3>Install</h3>
+        <p><a class="btn" href="claude://code/new?q=Set%20up%20the%20Fuse%20website%20on%20this%20computer.%20The%20official%20script%20is%20https%3A%2F%2Fraw.githubusercontent.com%2Ffuse-consulting%2Fwebsite%2Fmain%2Fsetup%2Fwindows.ps1%20%28its%20page%3A%20https%3A%2F%2Ffuse-website-6lc.pages.dev%2Fsetup%2F%29.%20Download%20it%20to%20a%20temporary%20folder%2C%20read%20it%20to%20check%20that%20it%20does%20what%20it%20says%2C%20then%20run%20it%20with%3A%20powershell%20-ExecutionPolicy%20Bypass%20-File%2C%20after%20setting%20%24env%3AFUSE_FROM_CLAUDE%3D%271%27.%20Run%20it%20in%20the%20background%2C%20because%20it%20waits%20for%20me.%20When%20it%20shows%20a%20GitHub%20code%2C%20give%20me%20the%20code%20and%20the%20address%2C%20and%20wait%20for%20it%20to%20finish.%20Tell%20me%20each%20step%20in%20plain%20words.%20Change%20nothing%20else%20on%20this%20computer.">Install with Claude</a></p>
+        <p>Claude opens with the request already written. Press Enter.</p>
+        <ul><li>If Claude asks for a folder, choose any folder, for example Downloads.</li><li>When Claude asks for permission to run something, answer <b>Allow</b>.</li><li>If Windows asks whether to install Git, answer <b>Yes</b>.</li><li>Claude gives you a GitHub code. Type it on the page that opens, then click <b>Authorize</b>.</li></ul>
+      </div></section>
+      <section class="etape"><span class="num">3</span><div>
+        <h3>Check</h3>
+        <p>A second conversation opens on the website folder, with a message already written. Press Enter. If Claude asks whether you trust this folder, say yes.</p>
+        <p>Claude makes a harmless test and answers with five lines. Five green ticks: you are ready. The live website does not change.</p>
+      </div></section>
+      <details><summary>If the button does nothing</summary>
+        <p>Open <b>PowerShell</b> (click Start, type PowerShell, press Enter), paste this line and press Enter:</p>
+        <div class="ligne"><code>irm https://raw.githubusercontent.com/fuse-consulting/website/main/setup/windows.ps1 | iex</code><button type="button" class="copier" data-fait="Copied">Copy</button></div>
+        <p>It does the same thing. If it stops, it says why in one line: run it again, or send that line to Marc-Antoine.</p>
+      </details>
+    </div>
+  <section class="apres">
+    <h2>Every day after that</h2>
+    <p>Open Claude, <b>Code</b> tab, folder <b>fuse-website</b>, and write what you want to change, in English or in French.</p>
+    <blockquote>On the home page, under “Our Values”, replace the text of Growth with: “…”</blockquote>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>

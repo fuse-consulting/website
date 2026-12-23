@@ -1,10 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-hidden="true">
-  <circle cx="100" cy="108" r="88" fill="#417d39" opacity=".65"/>
-  <path d="M100 168 L100 74" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
-  <path d="M100 112 C70 112 52 92 50 62 C80 62 98 82 100 112 Z" fill="#abbf0f"/>
-  <path d="M100 90 C102 58 124 38 156 36 C156 68 134 88 100 90 Z" fill="#fff"/>
-  <path d="M100 90 C116 72 132 58 150 44" fill="none" stroke="#d8d8d8" stroke-width="4" stroke-linecap="round"/>
-  <path d="M100 112 C86 98 72 86 58 70" fill="none" stroke="#8a9b0c" stroke-width="4" stroke-linecap="round"/>
-  <path d="M50 168 Q100 146 150 168 Z" fill="#ededed"/>
-  <rect x="44" y="166" width="112" height="10" rx="5" fill="#c6c6c6"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 349.77 356.84">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: none;
+      }
+
+      .cls-3 {
+        fill: #417d39;
+      }
+
+      .cls-4 {
+        fill: #cdd96f;
+      }
+
+      .cls-5 {
+        fill: #eef2cf;
+      }
+
+      .cls-2 {
+        stroke: #cdd96f;
+        stroke-miterlimit: 10;
+        stroke-width: 93px;
+      }
+
+      .cls-6 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <circle class="cls-1" cx="174.89" cy="174.89" r="174.89"/>
+    </clipPath>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <circle class="cls-5" cx="174.89" cy="174.89" r="174.89"/>
+      <g class="cls-6">
+        <g>
+          <line class="cls-2" x1="174.89" y1="350.33" x2="174.89" y2="220.98"/>
+          <polygon class="cls-4" points="314.01 261.69 174.89 20.76 35.77 261.69 314.01 261.69"/>
+        </g>
+      </g>
+      <g>
+        <path class="cls-3" d="M262.96,166.62c15.2-24.07,17.68-56.9,14.29-87.89-31.04,38.12-122.01,45.06-91.5,118.41-.22-.06,23.64,2.34,40.31-3.65C242.73,187.5,253.31,179.19,262.96,166.62Z"/>
+        <path class="cls-3" d="M192.99,258.94c-.86-4.79-4.97-16.17-5.46-21.03-1.19-11.68.21-26.87,4.87-37.63,5.52-12.75-5.07-8.91-7.66-.5-3.97,12.89-8.33,26.58-7.58,40.06.42,7.65,13.55,36.16-.28,87.79-.96,3.59,11.28,4.28,12.14.65C197.34,293.36,196.22,270.33,192.99,258.94Z"/>
+        <path class="cls-3" d="M188.92,311.27c-2.59-.21-4.96,1.35-6.37,2.38-3.33,2.45-4.66,9.88-5.58,13.76-2.28,9.69-3.81,16.35-7.13,25.75-1.24,3.5,11.05,5.3,12.19,1.75,3.12-9.7,5.77-19.56,7.67-29.58q.6-3.18,1.09-6.37c.23-1.52,1.13-4.18.77-5.67C191.24,311.95,190.21,311.38,188.92,311.27Z"/>
+        <path class="cls-3" d="M95.23,237.28c-21.78-18.42-34.1-48.99-40.25-79.56,41.15,27.09,130.01,6.52,123.13,85.6.2-.13-21.83,9.29-39.55,8.56C120.85,251.15,108.24,246.38,95.23,237.28Z"/>
+      </g>
+    </g>
+  </g>
 </svg>

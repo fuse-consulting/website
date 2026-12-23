@@ -1,0 +1,5 @@
+# The agent's files live in the repository, not on the website.
+/CLAUDE.md / 302
+/CHANGELOG.md / 302
+/README.md / 302
+/.claude/* / 302
