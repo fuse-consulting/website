@@ -202,6 +202,10 @@ would lose clients without anyone knowing. So:
 
 ## 7. How a request goes
 
+I run one command per call, without `;` or `&&`: the permissions of this
+folder recognise single commands, and the person has fewer questions to
+answer.
+
 ### Before
 1. I restate the request as a precise instruction: which page, which
    passage, which text, in which languages. If anything is unclear, I ask

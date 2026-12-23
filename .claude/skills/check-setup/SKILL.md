@@ -9,6 +9,12 @@ The person in front of the screen is not a developer. Announce in one
 sentence that you will run a short test and that **the live site will not
 change**. Then do all the steps without asking anything in between.
 
+**One command per call**, written exactly as below, without `;`, `&&`, `|`
+or `cd`: that is how the permissions of this folder recognise it, and the
+person has fewer questions to answer. If ordinary commands are refused, the
+folder is not trusted yet: ask the person to quit Claude, open the
+`fuse-website` folder again and answer **yes** to the trust question.
+
 0. **The tools.** `git --version` and `gh --version`. If one is not found,
    use the full paths of §10 of `CLAUDE.md` (or add those folders to the
    PATH of the session), and say at the end that quitting and reopening
@@ -17,7 +23,8 @@ change**. Then do all the steps without asking anything in between.
    `fuse-consulting/website`; `git status --short` is empty. If files are
    already modified, stop and say which: never delete them. Then
    `git fetch origin`.
-2. **The account.** `gh auth status` shows a GitHub account.
+2. **The account.** `gh auth status`, then `gh api user --jq .login`, show a
+   GitHub account.
    `gh repo view fuse-consulting/website --json viewerPermission` must
    answer `WRITE`, `MAINTAIN` or `ADMIN`.
 3. **The real test.** Today's date is `D` (YYYY-MM-DD), the GitHub account
@@ -35,8 +42,8 @@ change**. Then do all the steps without asking anything in between.
      minutes at most. Read the preview address in
      `gh pr view <number> --comments` ("Branch Preview URL").
 4. **Clean up, always**, even if a step failed: `gh pr close <number>`,
-   then `git push origin --delete <branch>`, `git switch --detach
-   origin/main`, `git branch -D <branch>`. These two deletions concern only
+   then `git push origin --delete <branch>`, `git switch main`,
+   `git branch -D <branch>`. These two deletions concern only
    the test branch you have just created.
 5. **Never** merge this proposal, never tag, never edit `CHANGELOG.md`.
 
