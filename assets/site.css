@@ -1700,3 +1700,19 @@ figure.work-tile { margin: 0; }
     .nav .nav-drop__menu li:first-child a { border-bottom: 0; margin-bottom: 0; padding-bottom: 11px; }
     .nav .nav-drop__menu a[aria-current="page"] { padding-left: 12px; }
 }
+
+/* ── Retours de Flore du 21-12-2026 (soir) ──────────────────────── */
+/* Our Team : une treizième personne seule sur la dernière ligne se place au milieu */
+@media (min-width: 1101px) { .crew > .member:last-child:nth-child(3n+1) { grid-column: 5 / span 4; } }
+@media (min-width: 761px) and (max-width: 1100px) { .crew > .member:last-child:nth-child(3n+1) { grid-column: 2; } }
+/* Strategic Advising : l'introduction à gauche, les partenariats dans un encart vert à droite, en un seul bloc */
+.duo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border-radius: 12px; overflow: hidden; background: var(--lime-20); }
+.duo__titre, .duo__suite { padding: clamp(28px, 4vw, 60px); }
+.duo__titre h2 { font-size: clamp(28px, 3.4vw, 46px); text-wrap: balance; }
+.duo p { font-size: clamp(18px, 1.5vw, 20px); margin: 18px 0 0; text-wrap: pretty; }
+.duo__titre p { color: var(--ink-muted); }
+.duo__suite { display: flex; flex-direction: column; justify-content: center; background: var(--forest); color: #fff; border-left: 6px solid var(--lime); }
+.duo__suite h3 { font-size: clamp(22px, 2.2vw, 30px); color: #fff; text-wrap: balance; }
+@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } .duo__suite { border-left: 0; border-top: 6px solid var(--lime); } }
+/* Education & Science Outreach : cinq onglets */
+@media (min-width: 701px) { .ladder__scale:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
