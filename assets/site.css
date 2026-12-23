@@ -777,8 +777,8 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 /* ═══════════════════════════════════════════════════════════════════
    What we do et ses cinq pages — 25 septembre 2026
    Textes : document de services 2026 de Fuse et ancien site (copie du
-   19 août). Icônes : fournies par Fuse, sauf Strategic Advising
-   (icons/advising.svg), dessinée en attendant la leur.
+   19 août). Icônes : fournies par Fuse (série du 22-12-2026,
+   carrée, disque à 88 % du cadre).
    Même règle qu'au-dessus : chaque effet est coupé par
    prefers-reduced-motion (fin du bloc), la page se lit sans script.
    ═══════════════════════════════════════════════════════════════════ */
@@ -796,7 +796,7 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 .dom-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 32px; align-items: end; }
 .dom-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin: 26px 0 0; opacity: 0; animation: rise .9s var(--ease-out) 1.15s forwards; }
 .link-more--light { color: #fff; }
-.dom-hero__art { position: relative; justify-self: center; align-self: center; width: min(100%, 330px); opacity: 0; animation: art-in 1.1s var(--ease-out) .5s forwards; }
+.dom-hero__art { position: relative; justify-self: center; align-self: center; width: min(100%, 372px); opacity: 0; animation: art-in 1.1s var(--ease-out) .5s forwards; }
 .dom-hero__art img { position: relative; width: 100%; height: auto; transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px), 0); transition: transform .5s var(--ease-out); animation: bob 6s ease-in-out 1.6s infinite; filter: drop-shadow(0 30px 40px rgb(var(--brown-rgb) / .4)); }
 .dom-hero__halo { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgb(var(--lime-rgb) / .4), transparent 62%); transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -10px), 0); animation: halo 5s ease-in-out infinite; }
 @keyframes art-in { from { opacity: 0; transform: scale(.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
@@ -990,7 +990,7 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 .svc a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lime-20); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
 .svc a:hover::before, .svc a:focus-visible::before { transform: none; }
 .svc__n { font: 800 15px/1 var(--font-head); color: var(--ink-muted); letter-spacing: .1em; }
-.svc__icon { width: 110px; height: auto; transition: transform .6s var(--ease-out); }
+.svc__icon { width: 124px; height: auto; transition: transform .6s var(--ease-out); }
 .svc a:hover .svc__icon { transform: scale(1.1) rotate(-4deg); }
 .svc h3 { font-size: clamp(22px, 2.6vw, 34px); margin-bottom: 8px; }
 .svc__if { margin: 0 0 10px; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink); }
@@ -1014,7 +1014,7 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 
 /* ── What we do : les vingt-trois services ── */
 .chip--icon { display: inline-flex; align-items: center; gap: 8px; padding-left: 10px; }
-.chip--icon img { width: 22px; height: auto; }
+.chip--icon img { width: 26px; height: auto; }
 .scards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
 .scard { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 20px; background: #fff; border-radius: 8px; text-decoration: none; color: var(--ink); overflow: hidden; box-shadow: 0 1px 0 var(--line), 0 22px 36px -30px rgb(var(--brown-rgb) / .4); transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); transform-style: preserve-3d; }
 .scard[hidden] { display: none; }
@@ -1055,7 +1055,7 @@ details.product > div { padding: 0 20px 20px; color: var(--ink-muted); }
 .dom-nav a { display: flex; align-items: center; gap: 18px; padding: clamp(22px, 3vw, 34px) var(--gutter); background: #fff; text-decoration: none; color: var(--ink); transition: background .4s; }
 .dom-nav a:hover { background: var(--lime-20); }
 .dom-nav a:last-child { flex-direction: row-reverse; text-align: right; }
-.dom-nav img { width: 72px; height: auto; transition: transform .6s var(--ease-out); }
+.dom-nav img { width: 82px; height: auto; transition: transform .6s var(--ease-out); }
 .dom-nav a:hover img { transform: scale(1.1) rotate(-5deg); }
 .dom-nav small { display: block; font: 700 11px/1 var(--font-head); letter-spacing: .2em; text-transform: uppercase; color: var(--forest-text); margin-bottom: 8px; }
 .dom-nav b { font: 800 clamp(16px, 1.8vw, 22px)/1.15 var(--font-head); text-transform: uppercase; }
@@ -1316,6 +1316,7 @@ html[lang="fr"] .hero--wwd h1 { font-size: clamp(30px, 4.2vw, 60px); }
 .sto-belief { font: 800 clamp(26px, 3.4vw, 44px)/1.15 var(--font-head); color: var(--forest-text); text-align: center; margin: 0 auto clamp(28px, 4vw, 48px); max-width: 26ch; text-wrap: balance; }
 .sto-intro__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 56px); font-size: 19px; }
 .sto-intro__cols p { margin: 0; }
+.sto-intro__suite { max-width: 62ch; margin: 0 auto clamp(28px, 4vw, 48px); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; text-align: center; text-wrap: pretty; }
 @media (max-width: 760px) { .sto-intro__cols { grid-template-columns: 1fr; } }
 .sto-mission { margin: 0; overflow: hidden; }
 /* Le texte de l’image paraissait énorme sur grand écran (Allie, Flore, 11-12-2026) : l’image ne dépasse plus 1040 px */
@@ -1705,14 +1706,17 @@ figure.work-tile { margin: 0; }
 /* Our Team : une treizième personne seule sur la dernière ligne se place au milieu */
 @media (min-width: 1101px) { .crew > .member:last-child:nth-child(3n+1) { grid-column: 5 / span 4; } }
 @media (min-width: 761px) and (max-width: 1100px) { .crew > .member:last-child:nth-child(3n+1) { grid-column: 2; } }
-/* Strategic Advising : l'introduction à gauche, les partenariats dans un encart vert à droite, en un seul bloc */
-.duo { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); border-radius: 12px; overflow: hidden; background: var(--lime-20); }
-.duo__titre, .duo__suite { padding: clamp(28px, 4vw, 60px); }
-.duo__titre h2 { font-size: clamp(28px, 3.4vw, 46px); text-wrap: balance; }
-.duo p { font-size: clamp(18px, 1.5vw, 20px); margin: 18px 0 0; text-wrap: pretty; }
-.duo__titre p { color: var(--ink-muted); }
-.duo__suite { display: flex; flex-direction: column; justify-content: center; background: var(--forest); color: #fff; border-left: 6px solid var(--lime); }
-.duo__suite h3 { font-size: clamp(22px, 2.2vw, 30px); color: #fff; text-wrap: balance; }
-@media (max-width: 860px) { .duo { grid-template-columns: 1fr; } .duo__suite { border-left: 0; border-top: 6px solid var(--lime); } }
 /* Education & Science Outreach : cinq onglets */
 @media (min-width: 701px) { .ladder__scale:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ── Brief v4 de Flore, 23-12-2026 ──────────────────────────────── */
+/* Une introduction seule dans sa section (Strategic Advising) : la marge du bas est celle de la section */
+.section-head--seul { margin-bottom: 0; }
+.section-head--split h2 { text-wrap: balance; }
+/* Un titre long (Education, Strategic Advising) tient en trois lignes environ, comme les titres courts d'Infographics en deux */
+@media (min-width: 861px) {
+    .section-head--long { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .section-head--long h2 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
+}
+/* Sur fond blanc aussi (Strategic Advising), le bandeau des études de cas garde la même hauteur que sur les autres pages */
+.section--tint + .cases-teaser--bouton:not(.section--tint) { padding: clamp(48px, 6vw, 80px) 0; }

@@ -1,48 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PLACEHOLDER — Strategic Advising. Drawn for the prototype in the style of
-     the four icons supplied by Fuse (Synthesis, Infographic, Facilitation,
-     Education). To be replaced by the designers' version. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201.76 226">
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300">
   <defs>
-    <clipPath id="sa-disc"><circle cx="100.88" cy="113" r="100.88"/></clipPath>
+    <style>
+      .cls-1 {
+        opacity: .45;
+        stroke: #abbf0f;
+        stroke-width: 12.41px;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2, .cls-4, .cls-5 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2, .cls-4, .cls-5 {
+        stroke: #417d39;
+      }
+
+      .cls-2, .cls-5 {
+        stroke-width: 3.63px;
+      }
+
+      .cls-6 {
+        opacity: .65;
+      }
+
+      .cls-6, .cls-7 {
+        fill: #417d39;
+      }
+
+      .cls-8 {
+        fill: #fff;
+      }
+
+      .cls-9 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-10 {
+        fill: #fa7f08;
+      }
+
+      .cls-11 {
+        fill: #abbf0f;
+      }
+
+      .cls-4 {
+        stroke-width: 3.71px;
+      }
+
+      .cls-5 {
+        stroke-dasharray: 14.97 9.21;
+      }
+
+      .cls-12 {
+        clip-path: url(#clippath-2);
+      }
+
+      .cls-13 {
+        fill: #e8e8e8;
+      }
+    </style>
+    <clipPath id="clippath-1">
+      <polyline class="cls-13" points="55.52 129.2 31.08 51.21 189.42 22.29 255.72 228.55 99.95 268.39 55.52 129.2"/>
+    </clipPath>
+    <clipPath id="clippath-2">
+      <circle class="cls-3" cx="150" cy="155.44" r="135.13"/>
+    </clipPath>
   </defs>
-  <circle cx="100.88" cy="113" r="100.88" fill="#417d39" opacity=".65"/>
-
-  <!-- the roadmap sheet, tilted, overflowing the disc at the top -->
-  <g transform="rotate(-7 100 90)">
-    <rect x="34" y="8" width="126" height="150" rx="2" fill="#e8e8e8"/>
-    <rect x="30" y="4" width="126" height="150" rx="2" fill="#fff"/>
-    <rect x="42" y="16" width="70" height="7" fill="#abbf0f" opacity=".6"/>
-    <rect x="42" y="28" width="44" height="4" fill="#417d39" opacity=".54"/>
-    <!-- the winding path -->
-    <path d="M52 138 C 52 112, 128 118, 128 94 S 58 76, 64 56 S 120 46, 132 40"
-          fill="none" stroke="#c6c6c6" stroke-width="9" stroke-linecap="round"/>
-    <path d="M52 138 C 52 112, 128 118, 128 94 S 58 76, 64 56 S 120 46, 132 40"
-          fill="none" stroke="#417d39" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
-    <!-- three milestones: people, structure, implementation -->
-    <circle cx="56" cy="124" r="8" fill="#abbf0f"/>
-    <circle cx="124" cy="100" r="8" fill="#417d39" opacity=".65"/>
-    <circle cx="66" cy="62" r="8" fill="#417d39"/>
-    <!-- the flag at the end -->
-    <line x1="132" y1="40" x2="132" y2="16" stroke="#417d39" stroke-width="2.6"/>
-    <path d="M133 16 L151 21 L133 27 Z" fill="#fa7f08"/>
+  <circle class="cls-6" cx="150" cy="155.44" r="135.13"/>
+  <g>
+    <polyline class="cls-13" points="55.52 129.2 31.08 51.21 189.42 22.29 255.72 228.55 99.95 268.39 55.52 129.2"/>
+    <g class="cls-9">
+      <polygon class="cls-8" points="209.94 30.76 13.92 70.75 63.08 262.2 272.7 206.5 209.94 30.76"/>
+    </g>
   </g>
-
-  <!-- the people around the table, clipped to the disc like the other icons -->
-  <g clip-path="url(#sa-disc)">
-    <g fill="#417d39">
-      <circle cx="42" cy="158" r="16"/>
-      <path d="M6 226 C 6 190, 20 176, 42 176 S 78 190, 78 226 Z"/>
-      <circle cx="160" cy="160" r="15"/>
-      <path d="M126 226 C 126 192, 140 178, 160 178 S 196 192, 196 226 Z"/>
+  <g>
+    <g>
+      <rect class="cls-11" x="38.7" y="163.12" width="51.17" height="35.31"/>
+      <polygon class="cls-11" points="48.16 197.69 34.35 214.41 66.57 197.69 48.16 197.69"/>
     </g>
     <g>
-      <path d="M62 226 C 62 186, 78 170, 101 170 S 140 186, 140 226 Z" fill="#417d39" opacity=".85"/>
-      <circle cx="101" cy="150" r="16" fill="#dbb088"/>
-      <path d="M85 150 c 0 -11 7 -18 16 -18 s 16 7 16 18 c -4 -6 -10 -8 -16 -8 s -12 2 -16 8 Z" fill="#417d39"/>
-      <!-- the hand pointing at the map -->
-      <path d="M128 190 C 134 178, 140 170, 148 162" fill="none" stroke="#417d39" stroke-width="11" stroke-linecap="round" opacity=".85"/>
-      <circle cx="150" cy="159" r="6" fill="#dbb088"/>
+      <rect class="cls-7" x="38.7" y="163.12" width="51.17" height="35.31"/>
+      <polygon class="cls-7" points="48.16 197.69 34.35 214.41 66.57 197.69 48.16 197.69"/>
     </g>
+  </g>
+  <g>
+    <g>
+      <rect class="cls-11" x="199.49" y="74.5" width="67.87" height="46.83"/>
+      <polygon class="cls-11" points="254.81 120.36 273.13 142.53 230.39 120.36 254.81 120.36"/>
+    </g>
+    <g>
+      <rect class="cls-7" x="199.49" y="74.5" width="67.87" height="46.83"/>
+      <polygon class="cls-7" points="254.81 120.36 273.13 142.53 230.39 120.36 254.81 120.36"/>
+    </g>
+  </g>
+  <g class="cls-12">
+    <g>
+      <path class="cls-1" d="M48.99,268.75s-.53-35.16,39.74-49.48c35.78-12.72,76.65-3.28,111.07-21.4,5.35-2.82,10.44-6.64,14.27-12.2,5.95-8.64,8.19-22.5,3.02-32.84-2.85-5.69-7.56-9.64-12.51-11.67-8.36-3.43-16.97-1.9-25.23-.42-25.12,4.51-50.81,11.99-76.59,9.89-7.32-.6-14.75-2.44-21.46-6.96-5.85-3.93-11.2-10.22-13.17-18.25-2.77-11.25,1.86-23.16,8.85-29.88,11-10.59,26.35-12.75,40.06-13.37,9.16-.42,18.38-.05,27.51-.83,8.3-.71,16.62-2.45,24.23-6.41,6.12-3.19,15.8-9.75,17.5-18.93"/>
+      <g>
+        <path class="cls-2" d="M48.99,268.75s-.04-2.92.86-7.42"/>
+        <path class="cls-5" d="M52.43,252.5c4.34-11.17,14.14-25.35,36.3-33.23,35.78-12.72,76.65-3.28,111.07-21.4,5.35-2.82,10.44-6.64,14.27-12.2,5.95-8.64,8.19-22.5,3.02-32.84-2.85-5.69-7.56-9.64-12.51-11.67-8.36-3.43-16.97-1.9-25.23-.42-25.12,4.51-50.81,11.99-76.59,9.89-7.32-.6-14.75-2.44-21.46-6.96-5.85-3.93-11.2-10.22-13.17-18.25-2.77-11.25,1.86-23.16,8.85-29.88,11-10.59,26.35-12.75,40.06-13.37,9.16-.42,18.38-.05,27.51-.83,8.3-.71,16.62-2.45,24.23-6.41,3.46-1.8,8.06-4.68,11.71-8.51"/>
+        <path class="cls-2" d="M183.39,62.84c1.39-2.08,2.43-4.37,2.89-6.84"/>
+      </g>
+    </g>
+  </g>
+  <circle class="cls-11" cx="67.59" cy="115.04" r="9.29"/>
+  <circle class="cls-11" cx="185.98" cy="60.1" r="9.29"/>
+  <circle class="cls-11" cx="192.02" cy="139.21" r="9.29"/>
+  <circle class="cls-11" cx="118.23" cy="212.58" r="9.29"/>
+  <g>
+    <line class="cls-4" x1="186.19" y1="60.85" x2="186.24" y2="16.39"/>
+    <polygon class="cls-10" points="187.84 39.4 187.87 16.4 226.2 29.68 187.84 39.4"/>
   </g>
 </svg>
