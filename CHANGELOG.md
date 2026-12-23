@@ -1,8 +1,8 @@
-# Journal des publications
+# Publication log
 
-Une ligne par publication : date, demande, qui a validé.
+One line per publication, the newest at the bottom: date, request, who approved it. Lines before 24 December 2026 are in French.
 
-| Date | Demande | Validé par |
+| Date | Request | Approved by |
 |---|---|---|
 | 2026-09-25 | What we do et ses cinq pages de domaine, les cinq domaines en ronds verts sur l’accueil, la version française (fr/), sans noms de clients dans les légendes | Marc-Antoine Bar |
 | 2026-09-25 | Retours de Flore : Connect (une équipe dans quatre provinces, projets retirés), Our Story en StoryMap, cinq formats en cartes, fenêtres des sept étapes, pages d'exemple des livrables, page Case studies, Teacher Resources allégé | Marc-Antoine Bar |
@@ -26,3 +26,5 @@ Une ligne par publication : date, demande, qui a validé.
 | 2026-12-21 | Email de Flore (21-12) : troisième photo de la bannière (illustration) et photo de l’atelier BERA dans les projets à la une ; Our Team classée par rôle (direction, communication et illustration, échange de connaissances et écologie, coordination), titres de poste en vert ; Infographics dans l’ordre Infographic, Briefing note, Figure, Zine, Story map, Other, logo salmonMSE fait pour DFO sur « Other » ; bandeau « Take a deeper dive » centré sur fond vert ; Strategic Advising sans les trois phases, études de cas sans titre « Case studies », logo du client à côté de son nom ; Workshops & Facilitation sans la première section verte ni la section Graphic recording, sept formats en onglets dont le détail est une étude de cas (Forest Recovery Summit pour Workshops) ; petits titres retirés au-dessus des titres sur toutes les pages ; menu déroulant de What We Do, ouvert au clic ; les deux langues | Marc-Antoine Bar |
 | 2026-12-23 | Email de Flore (21-12, soir) : Our Team sans sections (Matthew et Shelagh, puis celles et ceux qui réalisent les projets, les coordinatrices de projet, Flore en dernier) ; Strategic Advising, liste des cinq partenariats retirée et les deux introductions réunies en un seul bloc ; Education & Science Outreach en cinq onglets comme Infographics et Workshops, un seul bouton vers les études de cas ; flèches du bas des pages de service dans l’ordre de What We Do ; les deux langues | Marc-Antoine Bar |
 | 2026-12-23 | Brief v4 et emails de Flore (23-12) : nouvelles icônes des cinq services, fournies par Fuse, sur tout le site ; Education & Science Outreach sur la mise en page d’Infographics (titre à gauche, introduction à droite), nouveau titre, introduction et textes des cinq produits ; Strategic Advising, introduction sur fond blanc en pleine largeur et partenariats à long terme en introduction des études de cas ; mêmes marges, mêmes légendes et même hauteur du bandeau des études de cas sur les pages de service ; textes du Word appliqués sur Our Story, Our Team, What We Do, Infographics (carte Story map) et Case studies ; les deux langues | Marc-Antoine Bar |
+| 2026-12-23 | Email de Flore (23-12, 15 h 22) : textes des modifications suivies du Word sur l’accueil (« We bring knowledge to life », introduction de Curious by Nature) et sur Infographics (formats demi-page et pleine page sous Infographic), icônes de Fuse sur les sept formats de Workshops & Facilitation et sur les quatre valeurs ; les deux langues | Marc-Antoine Bar |
+| 2026-12-23 | Passation à Flore : consignes de l’agent en une seule version à jour (CLAUDE.md), page d’installation Mac et Windows (setup/), vérification de l’installation, en-têtes de sécurité, README | Marc-Antoine Bar |

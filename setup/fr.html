@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Préparer votre ordinateur · site de Fuse</title>
+<link rel="icon" href="../assets/img/fuse-logo.png">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="langue"><a href="./">English</a></p>
+    <h1>Préparer votre ordinateur</h1>
+    <p class="lead">Quinze minutes, une seule fois par ordinateur. Ensuite, vous modifiez le site en écrivant à Claude.</p>
+    <div class="choix" hidden><button type="button" data-choix="mac">Mac</button><button type="button" data-choix="win">Windows</button></div>
+  </header>
+    <div class="os" data-os="mac">
+      <h2 class="os__nom">Mac</h2>
+      <section class="etape"><span class="num">1</span><div>
+        <h3>Avant de commencer</h3>
+        <p><b>Claude.</b> Installez l’application, ouvrez-la et connectez-vous avec votre compte Fuse.</p>
+        <p><a class="btn btn--clair" href="https://claude.ai/claude-code/desktop-download?platform=mac" target="_blank" rel="noopener">Télécharger Claude pour Mac</a></p>
+        <p><b>GitHub.</b> Créez un compte gratuit sur <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> et envoyez votre nom d’utilisateur à Marc-Antoine. Il vous invite sur le site.</p>
+      </div></section>
+      <section class="etape"><span class="num">2</span><div>
+        <h3>Installer</h3>
+        <p><a class="btn" href="claude://code/new?q=Installe%20le%20site%20de%20Fuse%20sur%20cet%20ordinateur.%20Le%20script%20officiel%20est%20https%3A%2F%2Fraw.githubusercontent.com%2Ffuse-consulting%2Fwebsite%2Fmain%2Fsetup%2Fmac.sh%20%28sa%20page%20%3A%20https%3A%2F%2Ffuse-website-6lc.pages.dev%2Fsetup%2Ffr.html%29.%20T%C3%A9l%C3%A9charge-le%20dans%20un%20dossier%20temporaire%2C%20lis-le%20pour%20v%C3%A9rifier%20qu%27il%20fait%20ce%20qu%27il%20annonce%2C%20puis%20lance-le%20avec%20bash%20et%20FUSE_FROM_CLAUDE%3D1.%20Lance-le%20en%20arri%C3%A8re-plan%2C%20parce%20qu%27il%20m%27attend.%20Quand%20il%20affiche%20un%20code%20GitHub%2C%20donne-moi%20le%20code%20et%20l%27adresse%2C%20puis%20attends%20qu%27il%20ait%20fini.%20Dis-moi%20chaque%20%C3%A9tape%20en%20mots%20simples.%20Ne%20change%20rien%20d%27autre%20sur%20cet%20ordinateur.">Installer avec Claude</a></p>
+        <p>Claude s’ouvre avec la demande déjà écrite. Appuyez sur Entrée.</p>
+        <ul><li>Si Claude demande un dossier, choisissez n’importe lequel, par exemple Téléchargements.</li><li>Quand Claude demande la permission de lancer quelque chose, répondez <b>Autoriser</b>.</li><li>Si Apple ouvre une petite fenêtre, cliquez sur <b>Installer</b>. Cette partie peut prendre 15 minutes.</li><li>Claude vous donne un code GitHub. Tapez-le sur la page qui s’ouvre, puis cliquez sur <b>Authorize</b>.</li></ul>
+      </div></section>
+      <section class="etape"><span class="num">3</span><div>
+        <h3>Vérifier</h3>
+        <p>Une deuxième conversation s’ouvre sur le dossier du site, avec un message déjà écrit. Appuyez sur Entrée. Si Claude demande si vous faites confiance à ce dossier, répondez oui.</p>
+        <p>Claude fait un essai sans conséquence et répond en cinq lignes. Cinq coches vertes : vous êtes prête. Le site en ligne ne change pas.</p>
+      </div></section>
+      <details><summary>Si le bouton ne fait rien</summary>
+        <p>Ouvrez <b>Terminal</b> (⌘ et Espace, tapez Terminal, Entrée), collez cette ligne et appuyez sur Entrée :</p>
+        <div class="ligne"><code>bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/fuse-consulting/website/main/setup/mac.sh)&quot;</code><button type="button" class="copier" data-fait="Copié">Copier</button></div>
+        <p>Elle fait la même chose. Si elle s’arrête, elle dit pourquoi en une ligne : relancez-la, ou envoyez cette ligne à Marc-Antoine.</p>
+      </details>
+    </div>
+    <div class="os" data-os="win">
+      <h2 class="os__nom">Windows</h2>
+      <section class="etape"><span class="num">1</span><div>
+        <h3>Avant de commencer</h3>
+        <p><b>Claude.</b> Installez l’application, ouvrez-la et connectez-vous avec votre compte Fuse.</p>
+        <p><a class="btn btn--clair" href="https://claude.ai/claude-code/desktop-download?platform=win" target="_blank" rel="noopener">Télécharger Claude pour Windows</a></p>
+        <p><b>GitHub.</b> Créez un compte gratuit sur <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> et envoyez votre nom d’utilisateur à Marc-Antoine. Il vous invite sur le site.</p>
+      </div></section>
+      <section class="etape"><span class="num">2</span><div>
+        <h3>Installer</h3>
+        <p><a class="btn" href="claude://code/new?q=Installe%20le%20site%20de%20Fuse%20sur%20cet%20ordinateur.%20Le%20script%20officiel%20est%20https%3A%2F%2Fraw.githubusercontent.com%2Ffuse-consulting%2Fwebsite%2Fmain%2Fsetup%2Fwindows.ps1%20%28sa%20page%20%3A%20https%3A%2F%2Ffuse-website-6lc.pages.dev%2Fsetup%2Ffr.html%29.%20T%C3%A9l%C3%A9charge-le%20dans%20un%20dossier%20temporaire%2C%20lis-le%20pour%20v%C3%A9rifier%20qu%27il%20fait%20ce%20qu%27il%20annonce%2C%20puis%20lance-le%20avec%20%3A%20powershell%20-ExecutionPolicy%20Bypass%20-File%2C%20apr%C3%A8s%20avoir%20pos%C3%A9%20%24env%3AFUSE_FROM_CLAUDE%3D%271%27.%20Lance-le%20en%20arri%C3%A8re-plan%2C%20parce%20qu%27il%20m%27attend.%20Quand%20il%20affiche%20un%20code%20GitHub%2C%20donne-moi%20le%20code%20et%20l%27adresse%2C%20puis%20attends%20qu%27il%20ait%20fini.%20Dis-moi%20chaque%20%C3%A9tape%20en%20mots%20simples.%20Ne%20change%20rien%20d%27autre%20sur%20cet%20ordinateur.">Installer avec Claude</a></p>
+        <p>Claude s’ouvre avec la demande déjà écrite. Appuyez sur Entrée.</p>
+        <ul><li>Si Claude demande un dossier, choisissez n’importe lequel, par exemple Téléchargements.</li><li>Quand Claude demande la permission de lancer quelque chose, répondez <b>Autoriser</b>.</li><li>Si Windows demande s’il faut installer Git, répondez <b>Oui</b>.</li><li>Claude vous donne un code GitHub. Tapez-le sur la page qui s’ouvre, puis cliquez sur <b>Authorize</b>.</li></ul>
+      </div></section>
+      <section class="etape"><span class="num">3</span><div>
+        <h3>Vérifier</h3>
+        <p>Une deuxième conversation s’ouvre sur le dossier du site, avec un message déjà écrit. Appuyez sur Entrée. Si Claude demande si vous faites confiance à ce dossier, répondez oui.</p>
+        <p>Claude fait un essai sans conséquence et répond en cinq lignes. Cinq coches vertes : vous êtes prête. Le site en ligne ne change pas.</p>
+      </div></section>
+      <details><summary>Si le bouton ne fait rien</summary>
+        <p>Ouvrez <b>PowerShell</b> (cliquez sur Démarrer, tapez PowerShell, Entrée), collez cette ligne et appuyez sur Entrée :</p>
+        <div class="ligne"><code>irm https://raw.githubusercontent.com/fuse-consulting/website/main/setup/windows.ps1 | iex</code><button type="button" class="copier" data-fait="Copié">Copier</button></div>
+        <p>Elle fait la même chose. Si elle s’arrête, elle dit pourquoi en une ligne : relancez-la, ou envoyez cette ligne à Marc-Antoine.</p>
+      </details>
+    </div>
+  <section class="apres">
+    <h2>Ensuite, tous les jours</h2>
+    <p>Ouvrez Claude, onglet <b>Code</b>, dossier <b>fuse-website</b>, et écrivez ce que vous voulez changer, en français ou en anglais.</p>
+    <blockquote>Sur la page d’accueil, sous « Nos valeurs », remplace le texte de Croissance par : « … »</blockquote>
+  </section>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>
